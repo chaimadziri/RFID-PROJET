@@ -8,13 +8,17 @@ export class HistoryScheduler implements OnModuleInit {
 
   constructor(private readonly historyService: HistoryService) {}
 
-  onModuleInit(): void {
+  async onModuleInit(): Promise<void> {
     this.logger.log('Scheduler démarré — snapshot toutes les 30s');
     // Premier snapshot immédiat au démarrage
-    this.historyService.recordSnapshot();
+    await this.historyService.recordSnapshot();
     // Puis toutes les 30s
     setInterval(() => {
-      this.historyService.recordSnapshot();
+      void this.historyService.recordSnapshot().catch((error: unknown) => {
+        const message =
+          error instanceof Error ? error.message : 'unknown error';
+        this.logger.error(`Snapshot failed: ${message}`);
+      });
     }, this.INTERVAL_MS);
   }
 }

@@ -11,7 +11,7 @@ export class HistoryController {
   @Get()
   @ApiOperation({ summary: 'Get all location history snapshots (newest first)' })
   @ApiOkResponse({ type: [HistorySnapshotDto] })
-  findAll(): HistorySnapshotDto[] {
+  async findAll(): Promise<HistorySnapshotDto[]> {
     return this.historyService.findAll();
   }
 }
